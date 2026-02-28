@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RaktoSetu — Blood Donation & Emergency Matching (UI Demo)</title>
+    <meta name="description" content="RaktoSetu: Blood Donation & Emergency Matching Platform (UI Demo)" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Topbar -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="logo">🩸</div>
+            <div>
+                <div class="brand-title">RaktoSetu</div>
+                <div class="brand-sub">Blood Donation & Emergency Matching — UI Demo</div>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <button class="btn ghost" id="btnHome">Home</button>
+            <button class="btn ghost" id="btnSearch">Search</button>
+            <button class="btn ghost" id="btnAdmin">Admin</button>
+        </nav>
+
+        <div class="auth">
+            <div class="pill" id="sessionPill">Anonymous</div>
+            <button class="btn" id="btnAuth">Register / Login</button>
+            <button class="btn danger hidden" id="btnLogout">Logout</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- HERO -->
+        <section class="hero" id="viewHome">
+            <div class="hero-left">
+                <h1>RaktoSetu: Find Blood Donors Fast, Safely.</h1>
+                <p class="muted">
+                    Anonymous users can search donors by blood group & location.
+                    To view contact numbers, registration is required.
+                </p>
+
+                <div class="hero-actions">
+                    <button class="btn primary" id="btnGoSearch">Search Donors</button>
+                    <button class="btn" id="btnEmergencyOpen">Create Emergency Request</button>
+                </div>
+
+                <div class="cards">
+                    <div class="mini-card">
+                        <div class="mini-title">Anonymous Search</div>
+                        <div class="mini-desc">Name + blood group + location visible. Phone hidden.</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="mini-title">Registered Access</div>
+                        <div class="mini-desc">Phone visible + create request + track status.</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="mini-title">Admin Panel</div>
+                        <div class="mini-desc">Manage users, requests, stats (demo UI).</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="mock">
+                    <div class="mock-top">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                        <div class="mock-title">RaktoSetu • Live Donor Directory</div>
+                    </div>
+                    <div class="mock-body">
+                        <div class="mock-line"></div>
+                        <div class="mock-line w80"></div>
+                        <div class="mock-line w60"></div>
+                        <div class="mock-chip-row">
+                            <span class="chip">A+</span>
+                            <span class="chip">Dhaka</span>
+                            <span class="chip">Available</span>
+                        </div>
+                        <div class="mock-card"></div>
+                        <div class="mock-card"></div>
+                        <div class="mock-card"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEARCH VIEW -->
+        <section class="view hidden" id="viewSearch">
+            <div class="view-head">
+                <div>
+                    <h2>Search Donors</h2>
+                    <p class="muted">Filter by blood group and district. Anonymous users cannot see phone numbers.</p>
+                </div>
+                <div class="view-actions">
+                    <button class="btn" id="btnEmergencyOpen2">Emergency Request</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="filters">
+                    <div class="field">
+                        <label>Blood Group</label>
+                        <select id="filterBlood">
+                            <option value="">Any</option>
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>District</label>
+                        <select id="filterDistrict">
+                            <option value="">Any</option>
+                            <option>Dhaka</option>
+                            <option>Chattogram</option>
+                            <option>Rajshahi</option>
+                            <option>Khulna</option>
+                            <option>Sylhet</option>
+                            <option>Barishal</option>
+                            <option>Rangpur</option>
+                            <option>Mymensingh</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Availability</label>
+                        <select id="filterAvail">
+                            <option value="">Any</option>
+                            <option value="available">Available</option>
+                            <option value="unavailable">Not Available</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Search by Name</label>
+                        <input id="filterName" type="text" placeholder="e.g., Sabbir / Rahim" />
+                    </div>
+
+                    <button class="btn primary" id="btnApplyFilters">Apply</button>
+                    <button class="btn ghost" id="btnResetFilters">Reset</button>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="panel">
+                    <div class="panel-head">
+                        <h3>Donor List</h3>
+                        <div class="muted" id="resultMeta">0 results</div>
+                    </div>
+                    <div class="donor-list" id="donorList"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <h3>How RaktoSetu Works</h3>
+                    </div>
+                    <ol class="steps">
+                        <li>Anonymous users can search and see donor names + location.</li>
+                        <li>To view phone number, user must register/login.</li>
+                        <li>Create an emergency request and track completion (demo).</li>
+                    </ol>
+
+                    <div class="callout">
+                        <div class="callout-title">Privacy</div>
+                        <div class="callout-desc">
+                            Phone numbers are hidden for anonymous users to reduce spam and ensure safety.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN VIEW -->
+        <section class="view hidden" id="viewAdmin">
+            <div class="view-head">
+                <div>
+                    <h2>RaktoSetu Admin Dashboard (UI Demo)</h2>
+                    <p class="muted">This is front-end only. Stats are simulated with localStorage.</p>
+                </div>
+                <div class="view-actions">
+                    <button class="btn" id="btnSeedData">Seed Demo Data</button>
+                    <button class="btn danger" id="btnClearData">Clear All</button>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-label">Total Users</div>
+                    <div class="stat-value" id="statUsers">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Donors</div>
+                    <div class="stat-value" id="statDonors">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Emergency Requests</div>
+                    <div class="stat-value" id="statRequests">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Completed Helps</div>
+                    <div class="stat-value" id="statCompleted">0</div>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="panel">
+                    <div class="panel-head">
+                        <h3>Users</h3>
+                        <div class="muted">Add / Update / Delete (demo)</div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Role</th>
+                                    <th>Blood</th>
+                                    <th>District</th>
+                                    <th>Availability</th>
+                                    <th class="right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <h3>Requests</h3>
+                        <div class="muted">Track who helped whom (demo)</div>
+                    </div>
+                    <div class="request-list" id="requestList"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL: AUTH -->
+    <div class="modal hidden" id="authModal">
+        <div class="modal-backdrop" data-close="authModal"></div>
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>RaktoSetu — Register / Login (Demo)</h3>
+                <button class="icon-btn" data-close="authModal">✕</button>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" data-tab="register">Register</button>
+                <button class="tab" data-tab="login">Login</button>
+            </div>
+
+            <div class="modal-body">
+                <!-- REGISTER -->
+                <div class="tab-view" id="tabRegister">
+                    <div class="grid2">
+                        <div class="field">
+                            <label>Full Name</label>
+                            <input id="regName" type="text" placeholder="e.g., Sabbir Ahmed" />
+                        </div>
+                        <div class="field">
+                            <label>Phone</label>
+                            <input id="regPhone" type="text" placeholder="01XXXXXXXXX" />
+                        </div>
+                    </div>
+
+                    <div class="grid2">
+                        <div class="field">
+                            <label>Blood Group</label>
+                            <select id="regBlood">
+                                <option value="">Select</option>
+                                <option>A+</option>
+                                <option>A-</option>
+                                <option>B+</option>
+                                <option>B-</option>
+                                <option>AB+</option>
+                                <option>AB-</option>
+                                <option>O+</option>
+                                <option>O-</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>District</label>
+                            <select id="regDistrict">
+                                <option value="">Select</option>
+                                <option>Dhaka</option>
+                                <option>Chattogram</option>
+                                <option>Rajshahi</option>
+                                <option>Khulna</option>
+                                <option>Sylhet</option>
+                                <option>Barishal</option>
+                                <option>Rangpur</option>
+                                <option>Mymensingh</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid2">
+                        <div class="field">
+                            <label>Register As</label>
+                            <select id="regRole">
+                                <option value="user">Registered User</option>
+                                <option value="admin">Admin (demo)</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Can Donate?</label>
+                            <select id="regCanDonate">
+                                <option value="yes">Yes (Donor)</option>
+                                <option value="no">No (Seeker only)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid2">
+                        <div class="field">
+                            <label>Availability</label>
+                            <select id="regAvail">
+                                <option value="available">Available</option>
+                                <option value="unavailable">Not Available</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Password (demo)</label>
+                            <input id="regPass" type="password" placeholder="123456" />
+                        </div>
+                    </div>
+
+                    <button class="btn primary w100" id="btnRegister">Create Account</button>
+                    <p class="muted small">Demo note: data is stored in localStorage only.</p>
+                </div>
+
+                <!-- LOGIN -->
+                <div class="tab-view hidden" id="tabLogin">
+                    <div class="field">
+                        <label>Phone</label>
+                        <input id="loginPhone" type="text" placeholder="01XXXXXXXXX" />
+                    </div>
+                    <div class="field">
+                        <label>Password</label>
+                        <input id="loginPass" type="password" placeholder="123456" />
+                    </div>
+                    <button class="btn primary w100" id="btnLogin">Login</button>
+                    <p class="muted small">Tip: Use Seed Demo Data from Admin panel to test quickly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: EMERGENCY REQUEST -->
+    <div class="modal hidden" id="reqModal">
+        <div class="modal-backdrop" data-close="reqModal"></div>
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>RaktoSetu — Create Emergency Request</h3>
+                <button class="icon-btn" data-close="reqModal">✕</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="grid2">
+                    <div class="field">
+                        <label>Needed Blood Group</label>
+                        <select id="reqBlood">
+                            <option value="">Select</option>
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>District</label>
+                        <select id="reqDistrict">
+                            <option value="">Select</option>
+                            <option>Dhaka</option>
+                            <option>Chattogram</option>
+                            <option>Rajshahi</option>
+                            <option>Khulna</option>
+                            <option>Sylhet</option>
+                            <option>Barishal</option>
+                            <option>Rangpur</option>
+                            <option>Mymensingh</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid2">
+                    <div class="field">
+                        <label>Hospital / Area</label>
+                        <input id="reqHospital" type="text" placeholder="e.g., DMCH / Nearby area" />
+                    </div>
+                    <div class="field">
+                        <label>Units</label>
+                        <input id="reqUnits" type="number" min="1" value="1" />
+                    </div>
+                </div>
+
+                <div class="grid2">
+                    <div class="field">
+                        <label>Requester Contact</label>
+                        <input id="reqContact" type="text" placeholder="01XXXXXXXXX" />
+                    </div>
+                    <div class="field">
+                        <label>Needed Time</label>
+                        <input id="reqTime" type="datetime-local" />
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Note (optional)</label>
+                    <textarea id="reqNote" rows="3" placeholder="Any extra info..."></textarea>
+                </div>
+
+                <button class="btn primary w100" id="btnCreateRequest">Submit Request</button>
+                <p class="muted small">Registered users can track requests in Admin UI (demo).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast hidden" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
